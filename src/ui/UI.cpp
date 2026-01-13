@@ -163,7 +163,11 @@ CMonitorState::CMonitorState(SP<Hyprtoolkit::IOutput> output) : m_monitorName(ou
 
     m_appListRect = Hyprtoolkit::CRectangleBuilder::begin()
                         ->size({Hyprtoolkit::CDynamicSize::HT_SIZE_PERCENT, Hyprtoolkit::CDynamicSize::HT_SIZE_PERCENT, {1, 1}})
-                        ->color([] { return Hyprtoolkit::CHyprColor{0}; })
+                        ->color([] {
+                            auto col = g_ui->backend()->getPalette()->m_colors.alternateBase;
+                            col.a *= 0.35F;
+                            return col;
+                        })
                         ->rounding(g_ui->backend()->getPalette()->m_vars.bigRounding)
                         ->borderThickness(1)
                         ->borderColor([] { return g_ui->backend()->getPalette()->m_colors.accent; })
